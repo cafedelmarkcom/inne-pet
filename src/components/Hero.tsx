@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 import Link from "next/link";
 
 export default function Hero() {
@@ -17,9 +18,23 @@ export default function Hero() {
 
   return (
     <section className="relative min-h-screen flex flex-col items-center justify-center bg-[var(--black)] overflow-hidden">
-      {/* Background texture */}
+      {/* Hero background image */}
+      <div className="absolute inset-0">
+        <Image
+          src="/images/hero-dog.jpg"
+          alt="INNE Pet Atelier"
+          fill
+          priority
+          className="object-cover object-center"
+          sizes="100vw"
+        />
+        {/* Dark overlay for text legibility */}
+        <div className="absolute inset-0 bg-[var(--black)] opacity-60" />
+      </div>
+
+      {/* Gold diagonal texture overlay */}
       <div
-        className="absolute inset-0 opacity-[0.03]"
+        className="absolute inset-0 opacity-[0.04]"
         style={{
           backgroundImage: `repeating-linear-gradient(
             45deg,

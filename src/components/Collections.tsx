@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 
 const collections = [
   {
@@ -10,6 +11,7 @@ const collections = [
     textColor: "#F5EFE6",
     accent: "#C9A84C",
     description: "Matte black silhouettes for the après-dark hour.",
+    image: "/images/collection-dogs.jpg",
   },
   {
     id: 2,
@@ -20,6 +22,7 @@ const collections = [
     textColor: "#0A0A0A",
     accent: "#C9A84C",
     description: "Soft tones, gold hardware. Effortless luxury.",
+    image: "/images/collection-cats.jpg",
   },
   {
     id: 3,
@@ -30,6 +33,7 @@ const collections = [
     textColor: "#0A0A0A",
     accent: "#0A0A0A",
     description: "Hand-stitched leather. 24k gold plated fittings.",
+    image: "/images/collection-dogs.jpg",
   },
 ];
 
@@ -61,11 +65,28 @@ export default function Collections() {
             <Link
               key={col.id}
               href={`/collections/${col.id}`}
-              className="group relative overflow-hidden aspect-[3/4] flex flex-col justify-between p-8 cursor-pointer"
+              className="group relative overflow-hidden aspect-[3/4] flex flex-col justify-between cursor-pointer"
               style={{ backgroundColor: col.bg }}
             >
+              {/* Background image */}
+              <Image
+                src={col.image}
+                alt={col.name}
+                fill
+                className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                sizes="(max-width: 768px) 100vw, 33vw"
+              />
+
+              {/* Dark overlay */}
+              <div
+                className="absolute inset-0 transition-opacity duration-500"
+                style={{
+                  background: `linear-gradient(to top, ${col.bg}ee 0%, ${col.bg}88 40%, ${col.bg}22 100%)`,
+                }}
+              />
+
               {/* Category badge */}
-              <div>
+              <div className="relative z-10 p-8">
                 <span
                   className="text-[9px] tracking-[0.3em] uppercase font-medium"
                   style={{ color: col.accent }}
@@ -74,21 +95,11 @@ export default function Collections() {
                 </span>
               </div>
 
-              {/* Decorative center element */}
-              <div className="absolute inset-0 flex items-center justify-center opacity-5 group-hover:opacity-10 transition-opacity duration-500">
-                <span
-                  className="font-display text-[8rem] font-normal"
-                  style={{ color: col.textColor }}
-                >
-                  INNE
-                </span>
-              </div>
-
               {/* Bottom content */}
-              <div>
+              <div className="relative z-10 p-8">
                 <p
                   className="text-xs mb-3 leading-relaxed font-light"
-                  style={{ color: col.textColor, opacity: 0.6 }}
+                  style={{ color: col.textColor, opacity: 0.75 }}
                 >
                   {col.description}
                 </p>
