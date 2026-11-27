@@ -52,7 +52,7 @@ export default function Footer() {
       <div className="border-t border-[var(--border)] px-6 md:px-12 py-6">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-[9px] tracking-wider uppercase text-[var(--muted)]">
-            © {new Date().getFullYear()} INNE. All rights reserved.
+            © {2025} INNE. All rights reserved.
           </p>
           <div className="flex items-center gap-6">
             {["Privacy", "Terms", "Cookies"].map((item) => (
